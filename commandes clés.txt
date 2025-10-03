@@ -1,0 +1,31 @@
+commandes clés
+
+* Config : `git config --global user.name "Nom"` ; `git config --global user.email mail@ex.com` ; éditeur : `core.editor`. 
+* Init & état : `git init` ; `git status`. 
+* Suivre/ignorer : `git add <fichier>` ; `echo "*.log" > .gitignore` ; `git add --all`. 
+* Déplacer/supprimer : `git mv` ; `git rm` / `git rm -f`. 
+* Historique & diff : `git commit -m "msg"` ; `git diff` / `git diff HEAD` / `git diff --cached` ; `git log` ; `git show <commit>`. 
+* Tags & retours : `git tag <nom>` ; `git checkout <commit|branch>` ; `git revert ...`. 
+* Stash : `git stash` ; `git stash list` ; `git stash pop`. 
+* Branches : `git branch <nom>` ; `git checkout -b <nom>` ; `git merge <branche>` ; `git merge --ff-only` / `--no-ff`. 
+* Conflits : `git mergetool` (ex. Meld) ; `git merge --continue` ; `git merge --abort`. 
+* Reset & reflog : `git reflog` ; `git reset --soft|--mixed|--hard <ref>` ; annuler un merge récent : `git reset --hard @{1}`. 
+* Remotes : `git clone <url>` ; `git remote -v` ; `git fetch` / `git fetch --all` ; `git pull` (fetch+merge de l’upstream) ; `git push` ; `git push -u origin <branch>`. 
+* Cas spéciaux : `git push --force` (avec prudence) ; supprimer une branche distante : `git push --delete <remote> <branch>` ; `git cherry-pick <A>.. <B>`. 
+
+# Bonnes pratiques (du TP)
+
+* Faire **des commits petits et fréquents**, relire `git diff` avant de commit. 
+* Travailler en **branches** et fusionner souvent pour limiter les divergences. 
+* Éviter `--force` sur des branches partagées ; si besoin, prévenir l’équipe. 
+
+# Workflow rapide conseillé
+
+1. `git clone …` → `git checkout -b feature/x` → coder.
+2. `git add -p` → `git commit` → `git pull --ff-only` → **résoudre conflits** si besoin → `git push -u origin feature/x`. 
+3. Merge via `git merge --no-ff` sur `main` (ou PR GitHub), supprimer la branche distante une fois intégrée. 
+
+# Mini-projet C++ (du TP)
+
+* **Séparation** : fonction `solve(a,b,c)` (discriminant/retours) + `main()` pour I/O.
+* **GitHub Desktop** : créer le repo, `.gitignore` (C++/build), cloner sur les 2 machines, commits réguliers.
